@@ -1,0 +1,4 @@
+"""
+Modul API Gateway FastAPI.
+"""
+

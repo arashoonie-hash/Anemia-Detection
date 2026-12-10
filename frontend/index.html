@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deteksi Anemia Non-Invasif dari Mikrovaskular Konjungtiva Mata • AnemiaEye Care</title>
+  
+  <!-- Google Fonts: Poppins (Heading Ungu Berbayang), Alex Brush (Aksen Skrip Kaligrafi Cantik), & Inter (Teks Klinis Rapi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette: Hint Ungu, Pink Pastel, dan Putih Bersih */
+      --bg-base: #faf5ff;
+      --bg-gradient: linear-gradient(135deg, #fdf4ff 0%, #faf5ff 40%, #fdf2f8 100%);
+      --card-white: rgba(255, 255, 255, 0.92);
+      --card-hover: rgba(255, 255, 255, 0.98);
+      
+      --purple-main: #9333ea;
+      --purple-dark: #6b21a8;
+      --purple-royal: #581c87;
+      --purple-light: #f3e8ff;
+      --purple-glow: rgba(147, 51, 234, 0.28);
+      
+      --pink-main: #ec4899;
+      --pink-dark: #be185d;
+      --pink-light: #fce7f3;
+      --pink-glow: rgba(236, 72, 153, 0.25);
+
+      --violet-accent: #a855f7;
+      --rose-accent: #f43f5e;
+      
+      --text-heading: #581c87;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      
+      --border-soft: rgba(216, 180, 254, 0.45);
+      --border-pink: rgba(244, 114, 182, 0.4);
+      --glass-shadow: 0 16px 36px -12px rgba(112, 26, 117, 0.12), 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-body);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* TIPOGRAFI JUDUL POPPINS BERWARNA UNGU DENGAN HINT BAYANGAN ELEGAN */
+    h1, h2, h3, h4,
+    .nav-brand-title,
+    .hero-heading,
+    .stage-title-wrap h2,
+    .stage-narrative-title,
+    .edu-heading-wrap h2,
+    .exam-title-bar h3,
+    .card-spectrum h3,
+    .layer-card-title,
+    .hb-digits {
+      font-family: 'Poppins', sans-serif !important;
+      color: var(--purple-royal) !important;
+      text-shadow: 0 3px 14px rgba(147, 51, 234, 0.22), 0 1px 2px rgba(88, 28, 135, 0.12);
+      letter-spacing: -0.3px;
+    }
+
+    /* FONT AKSEN SKRIP KALIGRAFI ELEGAN (REFERENSI GAMBAR 'Katherine / Last Christmas') */
+    .script-cursive {
+      font-family: 'Alex Brush', cursive !important;
+      font-size: 2.1rem;
+      font-weight: normal;
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+      display: inline-block;
+      text-shadow: 0 2px 8px rgba(236, 72, 153, 0.2);
+      line-height: 1;
+    }
+    .script-cursive-small {
+      font-family: 'Alex Brush', cursive !important;
+      font-size: 1.55rem;
+      color: var(--purple-dark);
+    }
+
+    /* Ambient Romantic Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+    .orb-purple { width: 420px; height: 420px; background: #e9d5ff; top: -5%; left: -5%; }
+    .orb-pink { width: 480px; height: 480px; background: #fbcfe8; top: 40%; right: -8%; animation-delay: -4s; }
+    .orb-lavender { width: 380px; height: 380px; background: #f3e8ff; bottom: 5%; left: 15%; animation-delay: -8s; }
+
+    @keyframes floatOrb {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(35px) scale(1.08); }
+    }
+
+    /* ========================================================
+       STICKY GLASS NAVBAR (UNGU - PINK - PUTIH)
+       ======================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(147, 51, 234, 0.05);
+      transition: all 0.3s ease;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 30px;
+      box-shadow: 0 4px 14px var(--pink-glow);
+      letter-spacing: 0.5px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .nav-brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #6b21a8, #be185d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-link {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: var(--pink-dark);
+      background: rgba(236, 72, 153, 0.08);
+    }
+    .nav-link.active {
+      color: var(--purple-dark);
+      background: var(--purple-light);
+      font-weight: 700;
+    }
+    .btn-nav-replay {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-soft);
+      color: var(--purple-dark);
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav-replay:hover {
+      background: var(--purple-light);
+      border-color: var(--purple-main);
+      transform: translateY(-1px);
+    }
+    .btn-nav-check {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 16px var(--pink-glow);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav-check:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(236, 72, 153, 0.45);
+      color: #fff;
+    }
+
+    /* Container Wrap */
+    .section-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========================================================
+       HERO BANNER
+       ======================================================== */
+    .hero-banner {
+      text-align: center;
+      padding: 36px 20px 20px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(243, 232, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--purple-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(168, 85, 247, 0.12);
+    }
+    .hero-heading {
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 2.7rem;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--purple-royal) !important;
+      text-shadow: 0 4px 18px rgba(147, 51, 234, 0.2), 0 2px 4px rgba(107, 33, 168, 0.12);
+    }
+    .hero-subtext {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 740px;
+      margin: 0 auto 20px auto;
+      line-height: 1.6;
+    }
+
+    /* Auto-Scroll Notice Banner */
+    .auto-scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fdf4ff, #fce7f3);
+      border: 1px solid var(--border-pink);
+      color: var(--pink-dark);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: pulseCue 2.2s infinite ease-in-out;
+    }
+    @keyframes pulseCue {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 2px 10px rgba(236, 72, 153, 0.15); }
+      50% { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(236, 72, 153, 0.28); }
+    }
+
+    /* ========================================================
+       SECTION 1: ANIMASI MATA & ZOOM BAGIAN KONJUNGTIVA
+       ======================================================== */
+    .zoom-stage-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px);
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(216, 180, 254, 0.35);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stage-title-wrap h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stage-title-wrap p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .stage-auto-badge {
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      border: 1px solid var(--border-pink);
+      color: var(--purple-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Stage Canvas Viewport */
+    .stage-canvas-wrap {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(145deg, #1e1136 0%, #2a123f 50%, #3b1442 100%);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(147, 51, 234, 0.15);
+    }
+
+    /* Scanning Light Ray */
+    .scanner-ray {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c084fc, #f472b6, #fb7185, transparent);
+      box-shadow: 0 0 18px #f472b6, 0 0 35px #c084fc;
+      animation: sweepRay 2.6s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 25;
+    }
+    @keyframes sweepRay {
+      0% { top: 10%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 90%; opacity: 0; }
+    }
+
+    .canvas-hud-line {
+      position: absolute;
+      bottom: 14px;
+      left: 24px;
+      font-size: 0.74rem;
+      font-family: monospace;
+      color: #fbcfe8;
+      letter-spacing: 0.8px;
+      background: rgba(46, 16, 101, 0.75);
+      padding: 4px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      z-index: 20;
+    }
+
+    /* Eye Blink Animation */
+    @keyframes eyelidBlink {
+      0%, 46%, 54%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.06); }
+    }
+    .anim-lid {
+      transform-origin: 350px 160px;
+      animation: eyelidBlink 4.2s infinite ease-in-out;
+    }
+
+    /* RBC Flowing Keyframes */
+    @keyframes flowRBCPink {
+      0% { transform: translateX(0px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(315px); opacity: 0; }
+    }
+    .rbc-item { animation: flowRBCPink 2.8s infinite linear; }
+    .rbc-d1 { animation-delay: 0.6s; }
+    .rbc-d2 { animation-delay: 1.2s; }
+    .rbc-d3 { animation-delay: 1.8s; }
+    .rbc-d4 { animation-delay: 2.4s; }
+
+    /* Scene Transitions */
+    .zoom-scene {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-scene.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    /* Stepper Pills */
+    .stage-nav-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stepper-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .step-pill-btn {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .step-pill-btn:hover {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border-color: var(--pink-main);
+    }
+    .step-pill-btn.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--pink-glow);
+    }
+
+    .stage-ctrl-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-stage-subtle {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--text-body);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-stage-subtle:hover {
+      background: #fdf4ff;
+      border-color: var(--purple-main);
+    }
+    .btn-stage-primary {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--pink-glow);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-stage-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+      color: #fff;
+    }
+
+    /* Explanation Card */
+    .stage-narrative-card {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #ffffff, #faf5ff);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .stage-narrative-phase {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 2px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .stage-narrative-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 3px;
+    }
+    .stage-narrative-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 3 Kartu Rapi Penjelasan Lapisan Konjungtiva */
+    .layer-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 850px) { .layer-detail-grid { grid-template-columns: 1fr; } }
+
+    .layer-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(112, 26, 117, 0.05);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .layer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(147, 51, 234, 0.12);
+    }
+    .layer-card-1 { border-top: 4px solid #db2777; }
+    .layer-card-2 { border-top: 4px solid #9333ea; }
+    .layer-card-3 { border-top: 4px solid #e11d48; }
+
+    .layer-badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif !important;
+      letter-spacing: 0.5px;
+    }
+    .layer-card-1 .layer-badge-pill { background: linear-gradient(135deg, #db2777, #f472b6); }
+    .layer-card-2 .layer-badge-pill { background: linear-gradient(135deg, #7e22ce, #a855f7); }
+    .layer-card-3 .layer-badge-pill { background: linear-gradient(135deg, #be123c, #fb7185); }
+
+    .layer-card-title {
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #581c87 !important;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(147, 51, 234, 0.16);
+    }
+    .layer-card-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    /* ========================================================
+       SECTION 2: EDUKASI ANEMIA & STANDAR WARNA WHO
+       ======================================================== */
+    .edu-heading-wrap {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .edu-heading-wrap h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+    .edu-heading-wrap p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .spectrum-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 900px) { .spectrum-cards-grid { grid-template-columns: 1fr; } }
+
+    .card-spectrum {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(16px);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .card-spectrum:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink-main);
+      box-shadow: 0 16px 36px -10px rgba(236, 72, 153, 0.22);
+    }
+    .spectrum-color-bar {
+      height: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .bar-normal { background: linear-gradient(90deg, #e11d48, #be123c); box-shadow: 0 2px 10px rgba(225, 29, 72, 0.3); }
+    .bar-mild { background: linear-gradient(90deg, #f472b6, #fb923c); box-shadow: 0 2px 10px rgba(244, 114, 182, 0.3); }
+    .bar-severe { background: linear-gradient(90deg, #fce7f3, #fef08a); box-shadow: 0 2px 10px rgba(254, 240, 138, 0.3); }
+
+    .card-spectrum h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .spectrum-pill-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      background: var(--purple-light);
+      padding: 3px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .card-spectrum p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .btn-step-next {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 24px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 16px var(--pink-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .btn-step-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+      color: #fff;
+    }
+
+    /* ========================================================
+       SECTION 3: PENGISIAN KUESIONER GEJALA & DATA PASIEN
+       ======================================================== */
+    .survey-section-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 44px;
+    }
+
+    .demographic-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .demographic-row { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--purple-main);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+
+    .survey-list-container {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #ffffff, #faf5ff);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .survey-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .survey-title-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--purple-royal);
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .survey-badge-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      padding: 4px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .survey-items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 850px) { .survey-items-grid { grid-template-columns: 1fr; } }
+
+    .survey-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #374151;
+      cursor: pointer;
+      line-height: 1.4;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      transition: 0.15s;
+    }
+    .survey-item-row:hover {
+      border-color: var(--pink-main);
+      background: #fdf2f8;
+    }
+    .survey-item-row input {
+      margin-top: 3px;
+      accent-color: var(--pink-main);
+    }
+    .q-index {
+      font-weight: 800;
+      color: var(--purple-main);
+      min-width: 20px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+
+    /* ========================================================
+       SECTION 4: PERCOBAAN SCREENING ANEMIA & HASIL
+       ======================================================== */
+    .screening-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .screening-grid { grid-template-columns: 1fr; } }
+
+    .exam-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px);
+    }
+    .exam-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(216, 180, 254, 0.35);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .exam-title-bar h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mode Switcher Tabs */
+    .input-mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #f3e8ff;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .tab-switch-btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .tab-switch-btn.active {
+      background: #ffffff;
+      color: var(--purple-dark);
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.15);
+    }
+
+    /* Camera Viewport */
+    .cam-viewport-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #180d28;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-soft);
+    }
+    video, #previewImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    video { transform: scaleX(-1); }
+
+    .guide-box {
+      position: absolute;
+      width: 220px;
+      height: 110px;
+      border: 2.5px dashed #f472b6;
+      border-radius: 16px;
+      box-shadow: 0 0 0 9999px rgba(30, 16, 48, 0.55);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fbcfe8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px;
+      background: rgba(236, 72, 153, 0.12);
+    }
+
+    .drop-zone {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed #c084fc;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(243, 232, 255, 0.4);
+      text-align: center;
+      padding: 20px;
+      transition: 0.2s;
+    }
+    .drop-zone:hover {
+      background: rgba(243, 232, 255, 0.8);
+      border-color: var(--pink-main);
+    }
+    .drop-zone input { display: none; }
+
+    /* Action Button Submit */
+    .btn-run-analysis {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px var(--pink-glow);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .btn-run-analysis:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+    }
+
+    /* Result Panel */
+    .result-wait-box {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .loading-pulse {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--purple-dark);
+      font-weight: 700;
+    }
+
+    .hb-score-card {
+      background: linear-gradient(135deg, #f3e8ff 0%, #fdf4ff 50%, #fce7f3 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.08);
+    }
+    .hb-digits {
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      letter-spacing: -1px;
+    }
+    .hb-unit-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--pink-dark);
+    }
+    .diag-badge-pill {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .bg-normal { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .bg-mild { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .bg-moderate { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+    .bg-severe { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    /* Action Plan Cards */
+    .action-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .box-red {
+      background: #fff1f2;
+      border: 1.5px solid #f87171;
+      color: #9f1239;
+    }
+    .box-yellow {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+    }
+    .box-green {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+
+    /* Visual Tabs */
+    .vis-inspec-card {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .vis-tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vis-tab-button {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      border: 1px solid var(--border-soft);
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .vis-tab-button.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border-color: transparent;
+    }
+    .vis-img-el {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-print-report {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+      transition: 0.2s;
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .btn-print-report:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 60px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glowing Orbs (Ungu, Pink, Lavender) -->
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-pink"></div>
+  <div class="ambient-orb orb-lavender"></div>
+
+  <!-- ========================================================
+       STICKY GLASS NAVBAR
+       ======================================================== -->
+  <nav class="navbar">
+    <a href="#hero-banner" class="nav-brand">
+      <div class="nav-logo-icon">AnemiaEye Care</div>
+      <div class="nav-brand-title">Biomedical Diagnostic System</div>
+    </a>
+    <div class="nav-links">
+      <a href="#zoom-stage" class="nav-link">Animasi Mata</a>
+      <a href="#section-edukasi-who" class="nav-link">Standar WHO</a>
+      <a href="#section-kuesioner" class="nav-link">Kuesioner</a>
+      <a href="#section-screening" class="nav-link">Skrining Citra</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button class="btn-nav-replay" onclick="replayZoomAnimation()" title="Putar ulang animasi mata dan zoom konjungtiva">
+        🎬 Putar Animasi
+      </button>
+      <a href="#section-screening" class="btn-nav-check">
+        <span>🔍 Periksa Sekarang</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       HERO BANNER
+       ======================================================== -->
+  <header class="hero-banner" id="hero-banner">
+    <div class="hero-pill">
+      <span>Inovasi Instrumentasi Medik &amp; Telemedis Non-Invasif</span>
+    </div>
+    <div style="margin-bottom: 4px;">
+      <span class="script-cursive">The Cutest Care for Your Eyes</span>
+    </div>
+    <h1 class="hero-heading">
+      Deteksi Anemia Non-Invasif dari Mikrovaskular Konjungtiva Mata
+    </h1>
+    <p class="hero-subtext">
+      Analisis mikrovaskular kelopak mata bawah menggunakan kombinasi kecerdasan buatan U-Net &amp; Hybrid CNN terintegrasi fotometri warna optik. Nyaman, cepat, dan 100% bebas rasa sakit tanpa suntikan jarum.
+    </p>
+
+    <div class="auto-scroll-cue">
+      <span>Animasi pengenalan mata sedang berjalan di bawah • Otomatis bergulir ke informasi &amp; kuesioner ⬇️</span>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       LANGKAH AWAL: ANIMASI MATA & ZOOM BAGIAN-BAGIAN KONJUNGTIVA
+       ======================================================== -->
+  <div class="section-wrap" id="zoom-stage">
+    <div class="zoom-stage-card">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h2>
+            <span>🔬 Eksplorasi Visual: Dari Mata Utuh Hingga Lapisan Konjungtiva</span>
+          </h2>
+          <p>Saksikan animasi pembuka dari deteksi mata manusia, zoom-in ke kelopak bawah, hingga penembusan mikroskopik kapiler darah eritrosit.</p>
+        </div>
+        <div class="stage-auto-badge">
+          <span id="autoScrollTimerText">⏱️ Berputar Otomatis (Bergulir ke Edukasi WHO)</span>
+        </div>
+      </div>
+
+      <!-- Stage Canvas Viewport -->
+      <div class="stage-canvas-wrap">
+        <!-- Laser Scanner Light Ray -->
+        <div class="scanner-ray"></div>
+
+        <div class="canvas-hud-line" id="stageHudNotice">[AI OPTICAL SENSOR: OCULUS SCANNING ACTIVE]</div>
+
+        <!-- TAHAP 1: MATA UTUH & RETICLE SCAN -->
+        <div class="zoom-scene active" id="zoomScene1">
+          <svg viewBox="0 0 700 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="irisVioletPink" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1e1136"/>
+                <stop offset="35%" stop-color="#4c1d95"/>
+                <stop offset="70%" stop-color="#9333ea"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </radialGradient>
+              <linearGradient id="skinToneLid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf2f8"/>
+                <stop offset="100%" stop-color="#fbcfe8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sklera (Putih Mata) -->
+            <path d="M 120 160 C 200 65, 500 65, 580 160 C 500 255, 200 255, 120 160 Z" fill="#ffffff" stroke="#e9d5ff" stroke-width="2.5"/>
+
+            <!-- Kapiler Halus Sklera -->
+            <path d="M 160 140 Q 210 135 240 148" stroke="#f472b6" stroke-width="1.2" fill="none" opacity="0.75"/>
+            <path d="M 170 170 Q 220 165 250 160" stroke="#f472b6" stroke-width="1" fill="none" opacity="0.65"/>
+            <path d="M 540 140 Q 490 138 460 145" stroke="#f472b6" stroke-width="1.2" fill="none" opacity="0.75"/>
+            <path d="M 530 175 Q 485 170 455 162" stroke="#f472b6" stroke-width="1" fill="none" opacity="0.65"/>
+
+            <!-- Iris Mata Bergradasi Ungu-Pink -->
+            <circle cx="350" cy="160" r="76" fill="url(#irisVioletPink)" stroke="#581c87" stroke-width="3"/>
+            <!-- Pola Radial Halus -->
+            <circle cx="350" cy="160" r="56" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.7"/>
+
+            <!-- Pupil Mata -->
+            <circle cx="350" cy="160" r="28" fill="#180d28"/>
+
+            <!-- Kilauan Kornea -->
+            <circle cx="335" cy="145" r="9" fill="#ffffff" opacity="0.9"/>
+            <circle cx="365" cy="172" r="4" fill="#ffffff" opacity="0.7"/>
+
+            <!-- Kelopak Mata Atas (Berkedip Alami) -->
+            <g class="anim-lid">
+              <path d="M 115 160 C 200 50, 500 50, 585 160 C 500 115, 200 115, 115 160 Z" fill="url(#skinToneLid)" stroke="#f472b6" stroke-width="2"/>
+              <!-- Bulu Mata Lembut -->
+              <path d="M 220 95 L 210 75 M 270 78 L 265 55 M 330 70 L 330 45 M 390 70 L 395 48 M 450 80 L 460 60 M 500 105 L 515 88" stroke="#4c1d95" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Kelopak Bawah (Palpebra Inferior) -->
+            <path d="M 120 160 C 200 248, 500 248, 580 160 C 500 220, 200 220, 120 160 Z" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.5"/>
+
+            <!-- Reticle AI Targeting Lower Lid -->
+            <g transform="translate(230, 185)">
+              <rect width="240" height="52" rx="8" fill="rgba(236, 72, 153, 0.18)" stroke="#f472b6" stroke-width="2" stroke-dasharray="6,4"/>
+              <line x1="120" y1="-8" x2="120" y2="8" stroke="#ec4899" stroke-width="2"/>
+              <line x1="120" y1="44" x2="120" y2="60" stroke="#ec4899" stroke-width="2"/>
+              <line x1="-8" y1="26" x2="8" y2="26" stroke="#ec4899" stroke-width="2"/>
+              <line x1="232" y1="26" x2="248" y2="26" stroke="#ec4899" stroke-width="2"/>
+              <text x="120" y="31" font-size="11" font-weight="bold" fill="#fbcfe8" text-anchor="middle" font-family="monospace">
+                [TARGET: KONJUNGTIVA PALPEBRA]
+              </text>
+            </g>
+
+            <!-- Keterangan Tahap 1 dalam Badge Rapi & Jelas -->
+            <g transform="translate(110, 268)">
+              <rect width="480" height="32" rx="16" fill="rgba(30, 17, 54, 0.9)" stroke="rgba(244, 114, 182, 0.5)" stroke-width="1.2"/>
+              <text x="240" y="20" font-family="'Poppins', sans-serif" font-size="11.5" font-weight="600" fill="#fdf4ff" text-anchor="middle">
+                Deteksi Mata &amp; Pelacakan Zona Palpebra Inferior (AI Computer Vision)
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- TAHAP 2: ZOOM-IN KE KONJUNGTIVA PALPEBRA -->
+        <div class="zoom-scene" id="zoomScene2">
+          <svg viewBox="0 0 700 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="palpebraPinkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fce7f3"/>
+                <stop offset="40%" stop-color="#f472b6"/>
+                <stop offset="80%" stop-color="#db2777"/>
+                <stop offset="100%" stop-color="#9d174d"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sklera Bola Mata Atas -->
+            <path d="M 40 40 Q 350 -10 660 40 L 660 110 Q 350 70 40 110 Z" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5"/>
+            <ellipse cx="350" cy="50" rx="90" ry="40" fill="#9333ea" opacity="0.3"/>
+            <ellipse cx="350" cy="50" rx="40" ry="20" fill="#180d28"/>
+
+            <!-- Lekukan Fornix Inferior & Badge Penjelasan Rapi -->
+            <path d="M 60 100 Q 350 80 640 100" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="5,4"/>
+            <g transform="translate(460, 68)">
+              <rect width="180" height="24" rx="12" fill="rgba(88, 28, 135, 0.9)" stroke="#c084fc" stroke-width="1"/>
+              <text x="90" y="16" font-family="'Poppins', sans-serif" font-size="10.5" font-weight="600" fill="#f3e8ff" text-anchor="middle">
+                Lekukan Fornix Inferior
+              </text>
+            </g>
+
+            <!-- Bantalan Konjungtiva Palpebra -->
+            <path d="M 60 115 C 160 100, 540 100, 640 115 C 650 200, 600 250, 350 250 C 100 250, 50 200, 60 115 Z" fill="url(#palpebraPinkGrad)" stroke="#be185d" stroke-width="3"/>
+
+            <!-- Anyaman Kapiler Halus -->
+            <path d="M 120 160 Q 220 140 320 165 T 520 150" stroke="#fbcfe8" stroke-width="2.5" fill="none" opacity="0.85"/>
+            <path d="M 150 180 Q 250 160 380 185 T 560 170" stroke="#fdf2f8" stroke-width="2" fill="none" opacity="0.8"/>
+            <path d="M 200 205 Q 300 180 430 205 T 580 190" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.75"/>
+
+            <!-- Kontur Masker U-Net Neon Pink -->
+            <path d="M 100 135 C 200 125, 500 125, 600 135 C 610 195, 560 230, 350 230 C 140 230, 90 195, 100 135 Z" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="8,5"/>
+
+            <!-- Header Zoom In -->
+            <g transform="translate(160, 16)">
+              <rect width="380" height="30" rx="15" fill="rgba(46, 16, 101, 0.92)" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="190" y="19" font-family="'Poppins', sans-serif" font-size="11" font-weight="700" fill="#fbcfe8" text-anchor="middle">
+                [ZOOM-IN]: EVERSI KELOPAK MATA BAWAH (PALPEBRA)
+              </text>
+            </g>
+
+            <!-- Kotak Keterangan U-Net Semantic Mask -->
+            <g transform="translate(200, 145)">
+              <rect width="300" height="28" rx="8" fill="rgba(190, 24, 93, 0.92)" stroke="#f472b6" stroke-width="1.5"/>
+              <text x="150" y="18" font-family="'Poppins', sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">
+                ✓ U-Net Semantic Mask: Konjungtiva Palpebra
+              </text>
+            </g>
+
+            <!-- Tepi Margo Palpebralis & Kelenjar Meibom -->
+            <path d="M 70 250 Q 350 265 630 250" stroke="#fbcfe8" stroke-width="8" fill="none"/>
+            <g transform="translate(140, 268)">
+              <rect width="420" height="30" rx="15" fill="rgba(30, 17, 54, 0.9)" stroke="rgba(244, 114, 182, 0.45)" stroke-width="1"/>
+              <text x="210" y="19" font-family="'Poppins', sans-serif" font-size="11" font-weight="600" fill="#fdf2f8" text-anchor="middle">
+                Tepi Kelopak Luar (Margo Palpebralis) &amp; Kelenjar Meibom
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- TAHAP 3: PENETRASI IRISAN LAPISAN-LAPISAN HISTOLOGIS & ERITROSIT MENGALIR -->
+        <div class="zoom-scene" id="zoomScene3">
+          <svg viewBox="0 0 720 370" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="layer1Epitel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fff1f5"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+              <linearGradient id="layer2Adenoid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#faf5ff"/>
+                <stop offset="100%" stop-color="#f3e8ff"/>
+              </linearGradient>
+              <linearGradient id="layer3Stroma" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fff5f7"/>
+                <stop offset="100%" stop-color="#ffe4e6"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Judul Banner Irisan Medis -->
+            <g transform="translate(160, 6)">
+              <rect width="400" height="28" rx="14" fill="rgba(46, 16, 101, 0.95)" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="200" y="18" font-family="'Poppins', sans-serif" font-size="11" font-weight="700" fill="#fbcfe8" text-anchor="middle">
+                🔬 IRISAN 3 LAPISAN HISTOLOGI ANATOMI KONJUNGTIVA
+              </text>
+            </g>
+
+            <!-- LAPISAN 1: EPITEL SUPERFISIAL (HURUF G TELAH DIHAPUS SESUAI PERMINTAAN USER) -->
+            <g transform="translate(35, 40)">
+              <rect width="650" height="48" rx="10" fill="url(#layer1Epitel)" stroke="#db2777" stroke-width="2"/>
+              <rect x="12" y="12" width="86" height="24" rx="12" fill="#be185d"/>
+              <text x="55" y="28" font-family="'Poppins', sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">LAPISAN 1</text>
+              <text x="110" y="23" font-family="'Poppins', sans-serif" font-size="11.5" font-weight="700" fill="#881337">Epitel Superfisial (2–5 Lapis Sel Kolumnar &amp; Sel Goblet)</text>
+              <text x="110" y="38" font-family="'Inter', sans-serif" font-size="9.8" font-weight="500" fill="#9f1239">Membran mukosa transparan tanpa pigmen melanin: cahaya menembus maksimal ke kapiler</text>
+            </g>
+
+            <!-- LAPISAN 2: LAPISAN ADENOID -->
+            <g transform="translate(35, 94)">
+              <rect width="650" height="48" rx="10" fill="url(#layer2Adenoid)" stroke="#9333ea" stroke-width="2"/>
+              <rect x="12" y="12" width="86" height="24" rx="12" fill="#7e22ce"/>
+              <text x="55" y="28" font-family="'Poppins', sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">LAPISAN 2</text>
+              <circle cx="112" cy="24" r="6" fill="#a855f7"/>
+              <circle cx="126" cy="24" r="6" fill="#c084fc"/>
+              <text x="140" y="23" font-family="'Poppins', sans-serif" font-size="11.5" font-weight="700" fill="#581c87">Lapisan Adenoid (Sub-Epitel Limfoid)</text>
+              <text x="140" y="38" font-family="'Inter', sans-serif" font-size="9.8" font-weight="500" fill="#6b21a8">Jaringan ikat halus kaya sel limfosit untuk pertahanan imunologis lokal mukosa mata</text>
+            </g>
+
+            <!-- LAPISAN 3: SUBSTANTIA PROPRIA (STROMA VASKULAR & KAPILER) - SPACING LEGA TANPA TERTUTUP FONT LAIN -->
+            <g transform="translate(35, 148)">
+              <rect width="650" height="206" rx="12" fill="url(#layer3Stroma)" stroke="#e11d48" stroke-width="2"/>
+              <rect x="12" y="12" width="86" height="24" rx="12" fill="#be123c"/>
+              <text x="55" y="28" font-family="'Poppins', sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">LAPISAN 3</text>
+              <text x="110" y="25" font-family="'Poppins', sans-serif" font-size="12" font-weight="700" fill="#881337">Substantia Propria (Stroma Fibrosa Vaskular &amp; Kapiler)</text>
+              <text x="110" y="44" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4c0519">Jaringan ikat kolagen padat tempat bermuaranya anyaman mikrovaskular kapiler darah</text>
+
+              <!-- Tabung Kapiler Darah & Animasi Eritrosit Mengalir (Diberi Jarak Lapang ke Bawah) -->
+              <g transform="translate(16, 76)">
+                <!-- Label Tabung Berada Tepat di Atas Tabung Tanpa Menutupi Teks Deskripsi -->
+                <text x="182" y="-10" font-family="'Poppins', sans-serif" font-size="10.5" font-weight="700" fill="#9f1239" text-anchor="middle">
+                  Aliran Kapiler Darah Mikro (Eritrosit Kaya Hemoglobin / Hb-O₂)
+                </text>
+                <rect width="365" height="48" rx="24" fill="#4c0519" stroke="#fb7185" stroke-width="2"/>
+
+                <g class="rbc-item">
+                  <ellipse cx="25" cy="24" rx="14" ry="11" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+                  <ellipse cx="25" cy="24" rx="6" ry="4" fill="#9f1239"/>
+                </g>
+                <g class="rbc-item rbc-d1">
+                  <ellipse cx="25" cy="24" rx="14" ry="11" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+                  <ellipse cx="25" cy="24" rx="6" ry="4" fill="#9f1239"/>
+                </g>
+                <g class="rbc-item rbc-d2">
+                  <ellipse cx="25" cy="24" rx="14" ry="11" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+                  <ellipse cx="25" cy="24" rx="6" ry="4" fill="#9f1239"/>
+                </g>
+                <g class="rbc-item rbc-d3">
+                  <ellipse cx="25" cy="24" rx="14" ry="11" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+                  <ellipse cx="25" cy="24" rx="6" ry="4" fill="#9f1239"/>
+                </g>
+
+                <!-- Keterangan Serapan Oksigen Bawah Tabung -->
+                <text x="182" y="66" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#881337" text-anchor="middle">
+                  Oksihemoglobin (Hb-O₂) menyerap cahaya hijau spesifik 540 &amp; 576 nm
+                </text>
+              </g>
+
+              <!-- Spektrofotometri Serapan Cahaya Hijau -->
+              <g transform="translate(398, 66)">
+                <rect width="238" height="92" rx="10" fill="#2e1065" stroke="#f472b6" stroke-width="1.5"/>
+                <text x="119" y="22" font-family="'Poppins', sans-serif" font-size="10" font-weight="700" fill="#fbcfe8" text-anchor="middle">
+                  SENSOR SPEKTROFOTOMETRI
+                </text>
+                <text x="119" y="42" font-family="'Inter', sans-serif" font-size="9.5" fill="#fdf2f8" text-anchor="middle">
+                  Serapan Cahaya Hijau: 540 &amp; 576 nm
+                </text>
+                <text x="119" y="62" font-family="'Poppins', sans-serif" font-size="9.2" font-weight="700" fill="#86efac" text-anchor="middle">
+                  Kadar Hb ∝ Derajat Kemerahan (a*)
+                </text>
+                <text x="119" y="80" font-family="'Inter', sans-serif" font-size="8.8" fill="#fbcfe8" text-anchor="middle">
+                  Ekstraksi Optik Bebas Suntikan Jarum
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Stage Controls & Steppers -->
+      <div class="stage-nav-strip">
+        <div class="stepper-pills">
+          <button class="step-pill-btn active" id="stepPill1" onclick="jumpToStep(1)">
+            Deteksi Mata
+          </button>
+          <button class="step-pill-btn" id="stepPill2" onclick="jumpToStep(2)">
+            Zoom Konjungtiva Palpebra
+          </button>
+          <button class="step-pill-btn" id="stepPill3" onclick="jumpToStep(3)">
+            Lapisan-Lapisan Konjungtiva
+          </button>
+        </div>
+
+        <div class="stage-ctrl-btns">
+          <button class="btn-stage-subtle" id="btnPrevScene" onclick="prevScene()" disabled>◀ Sebelumnya</button>
+          <button class="btn-stage-subtle" id="btnPlayPause" onclick="togglePlayPause()">⏸️ Jeda</button>
+          <button class="btn-stage-subtle" id="btnNextScene" onclick="nextScene()">Lanjut ▶</button>
+          <a href="#section-edukasi-who" class="btn-stage-primary">
+            <span>Pelajari Standar WHO &amp; Kuesioner</span> ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Narrative Description Card -->
+      <div class="stage-narrative-card">
+        <div>
+          <div class="stage-narrative-phase" id="narrativePhase">FASE 1 / 3 • DETEKSI VISUAL MATA</div>
+          <div class="stage-narrative-title" id="narrativeTitle">Pemindaian Optik &amp; Lokalisasi Bola Mata Manusia</div>
+          <div class="stage-narrative-desc" id="narrativeDesc">
+            Sensor kamera dan reticle AI melokalisasi koordinat bola mata, kelopak mata bawah, serta memverifikasi stabilitas optik sebelum ekstraksi mikrovaskular.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Rapi Penjelasan Lapisan Konjungtiva (Point 1: Hilangkan 'g', Point 3: Font Sangat Jelas & Tegas) -->
+      <div class="layer-detail-grid">
+        <div class="layer-card layer-card-1">
+          <div class="layer-badge-pill">LAPISAN 1</div>
+          <h4 class="layer-card-title">Epitel Superfisial</h4>
+          <p class="layer-card-desc">Terdiri dari 2–5 lapis sel kolumnar pipih transparan yang diselingi <b>Sel Goblet</b> penyekresi musin pelumas air mata. Membran sangat tipis tanpa pigmen melanin tebal sehingga cahaya dapat menembus langsung ke pembuluh darah kapiler di bawahnya.</p>
+        </div>
+        <div class="layer-card layer-card-2">
+          <div class="layer-badge-pill">LAPISAN 2</div>
+          <h4 class="layer-card-title">Lapisan Adenoid</h4>
+          <p class="layer-card-desc">Jaringan sub-epitel ikat halus yang kaya akan anyaman sel-sel limfoid pelindung. Berfungsi sebagai garis pertahanan imunologis lokal mukosa mata terhadap patogen luar.</p>
+        </div>
+        <div class="layer-card layer-card-3">
+          <div class="layer-badge-pill">LAPISAN 3</div>
+          <h4 class="layer-card-title">Substantia Propria</h4>
+          <p class="layer-card-desc"><b>Stroma fibrosa kolagen padat</b> tempat bermuara dan melintasnya jalinan mikrovaskular kapiler darah. Di sinilah sel-sel eritrosit pembawa molekul <b>hemoglobin (Hb)</b> mengalir dan diekstraksi nilai kromatisitasnya oleh sensor secara presisi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       URUTAN 1: INFORMASI TENTANG ANEMIA & STANDAR WARNA WHO
+       ======================================================== -->
+  <div class="section-wrap" id="section-edukasi-who">
+    <div class="edu-heading-wrap">
+      <div style="margin-bottom: 2px;"><span class="script-cursive">World Health Organization Standards</span></div>
+      <h2>Standar Warna Konjungtiva Mata &amp; Informasi Anemia</h2>
+      <p>Menurut WHO, anemia adalah defisiensi konsentrasi hemoglobin darah yang menyebabkan penurunan kapasitas pengangkutan oksigen (O<sub>2</sub>) ke jaringan organ tubuh vital.</p>
+    </div>
+
+    <div class="spectrum-cards-grid">
+      <!-- 1. Normal -->
+      <div class="card-spectrum">
+        <div class="spectrum-color-bar bar-normal"></div>
+        <h3>1. Merah Segar Vaskular</h3>
+        <div class="spectrum-pill-tag">Normal (Hb &ge; 12.0 &ndash; 13.0 g/dL)</div>
+        <p>Jaringan mikroskopik kapiler padat terisi sel darah merah kaya oksi-hemoglobin (Hb-O<sub>2</sub>). Absorpsi cahaya hijau (~540 &amp; 576 nm) optimal, memancarkan warna merah segar dan sehat.</p>
+      </div>
+
+      <!-- 2. Mild -->
+      <div class="card-spectrum">
+        <div class="spectrum-color-bar bar-mild"></div>
+        <h3>2. Merah Muda Keputihan</h3>
+        <div class="spectrum-pill-tag">Anemia Ringan &ndash; Sedang (Hb 8.0 &ndash; 11.9 g/dL)</div>
+        <p>Kerapatan eritrosit menurun dan vaskularisasi memudar (<b>pallor</b>). Nilai kromatisitas CIELAB <b>a*</b> merosot ke area merah muda kepucatan, menandakan pasokan oksigen mulai berkurang.</p>
+      </div>
+
+      <!-- 3. Severe -->
+      <div class="card-spectrum">
+        <div class="spectrum-color-bar bar-severe"></div>
+        <h3>3. Putih Porselen Keruh</h3>
+        <div class="spectrum-pill-tag">Anemia Berat (Hb &lt; 8.0 g/dL)</div>
+        <p>Pucat ekstrem (<b>severe pallor</b>). Mikrosirkulasi mengalami iskemia relatif dan tubuh berada pada ancaman gagal sirkulasi. Pasien memerlukan tindakan rujukan darurat ke rumah sakit.</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 10px;">
+      <a href="#section-kuesioner" class="btn-step-next">
+        <span>Lanjut ke Pengisian Kuesioner Gejala</span> ↓
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       URUTAN 2: PENGISIAN KUESIONER 10 GEJALA & DATA PASIEN
+       ======================================================== -->
+  <div class="section-wrap" id="section-kuesioner">
+    <div class="survey-section-box">
+      <div class="edu-heading-wrap" style="margin-bottom: 20px;">
+        <div style="margin-bottom: 2px;"><span class="script-cursive">Clinical Symptoms Questionnaire</span></div>
+        <h2>Pengisian Kuesioner Gejala Klinis Pasien</h2>
+        <p>Lengkapi data demografis singkat dan tandai keluhan fisik yang dirasakan untuk meningkatkan akurasi <b>triage</b> medis sistem.</p>
+      </div>
+
+      <!-- Form Demografis -->
+      <div class="demographic-row">
+        <div>
+          <label for="gender">Jenis Kelamin</label>
+          <select id="gender">
+            <option value="female">Wanita Dewasa (Acuan WHO: 12.0 g/dL)</option>
+            <option value="male">Pria Dewasa (Acuan WHO: 13.0 g/dL)</option>
+            <option value="child">Anak-anak (Acuan WHO: 11.5 g/dL)</option>
+          </select>
+        </div>
+        <div>
+          <label for="age">Usia Pasien (Tahun)</label>
+          <input type="number" id="age" value="25" min="1" max="100">
+        </div>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--purple-royal); font-size: 0.85rem; font-weight: 600;">
+          <input type="checkbox" id="pregnant" style="accent-color: #ec4899; width: 17px; height: 17px;">
+          Sedang Hamil (Batas Acuan Khusus Trimester WHO: 11.0 g/dL)
+        </label>
+      </div>
+
+      <!-- 10 Pertanyaan Survei Gejala Grid -->
+      <div class="survey-list-container">
+        <div class="survey-header-row">
+          <div class="survey-title-main">📋 Kuesioner 10 Indikator Gejala Anemia</div>
+          <div class="survey-badge-count" id="selectedCount">0 dari 10 dipilih</div>
+        </div>
+        <div class="survey-items-grid">
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Mudah lelah, lemah, letih, lesu, lunglai (5L)" onchange="updateSymptomCount()"><span class="q-index">1.</span> Mudah lelah, lemah, letih, lesu, lunglai (5L)</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Pusing kepala, melayang, atau berkunang-kunang saat bangkit" onchange="updateSymptomCount()"><span class="q-index">2.</span> Pusing kepala, melayang, atau berkunang-kunang saat bangkit</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Sesak napas saat beraktivitas ringan atau menaiki tangga" onchange="updateSymptomCount()"><span class="q-index">3.</span> Sesak napas saat beraktivitas ringan / menaiki tangga</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Jantung berdebar-debar cepat tanpa sebab yang jelas (palpitasi)" onchange="updateSymptomCount()"><span class="q-index">4.</span> Jantung berdebar-debar cepat tanpa sebab (palpitasi)</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Ujung jari tangan, telapak kaki, atau bibir sering terasa dingin" onchange="updateSymptomCount()"><span class="q-index">5.</span> Ujung jari tangan atau telapak kaki sering dingin</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Konjungtiva mata bawah atau kulit wajah terlihat pucat" onchange="updateSymptomCount()"><span class="q-index">6.</span> Konjungtiva mata bawah atau kulit wajah terlihat pucat</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Kuku rapuh, mudah patah, atau berbentuk sendok (koilonychia)" onchange="updateSymptomCount()"><span class="q-index">7.</span> Kuku rapuh, mudah patah, atau bentuk sendok (koilonychia)</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Lidah terasa perih, halus, bengkak, atau merah (glositis)" onchange="updateSymptomCount()"><span class="q-index">8.</span> Lidah terasa perih, halus, bengkak, atau merah (glositis)</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Sulit berkonsentrasi, sering mengantuk, atau daya ingat menurun" onchange="updateSymptomCount()"><span class="q-index">9.</span> Sulit konsentrasi, sering mengantuk di siang hari</label>
+          <label class="survey-item-row"><input type="checkbox" class="symptom-cb" value="Riwayat haid berlebihan atau perdarahan lambung/wasir" onchange="updateSymptomCount()"><span class="q-index">10.</span> Riwayat haid berlebihan atau perdarahan lambung</label>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <a href="#section-screening" class="btn-step-next">
+          <span>Lanjut ke Percobaan Skrining Citra Mata</span> ↓
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       URUTAN 3 & 4: PERCOBAAN SCREENING ANEMIA & HASIL PEMERIKSAAN
+       ======================================================== -->
+  <div class="section-wrap" id="section-screening">
+    <div class="edu-heading-wrap">
+      <div style="margin-bottom: 2px;"><span class="script-cursive">Optical Screening & Lab Results</span></div>
+      <h2>Percobaan Skrining Anemia Citra Konjungtiva & Hasil</h2>
+      <p>Gunakan kamera langsung atau unggah foto konjungtiva mata bawah, lalu tekan tombol analisis untuk mendapatkan estimasi kadar Hb dan panduan tindakan medis.</p>
+    </div>
+
+    <div class="screening-grid">
+      <!-- Sisi Kiri: Input Kamera / Upload Berkas -->
+      <div class="exam-card">
+        <div class="exam-title-bar">
+          <h3>📷 Sensor Optik Citra Konjungtiva</h3>
+          <button class="btn-stage-subtle" id="btnSwitchCam" onclick="switchCamera()">🔄 Balik Kamera</button>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="input-mode-tabs">
+          <button class="tab-switch-btn active" id="btnModeCam" onclick="switchMode('camera')">📷 Kamera Langsung</button>
+          <button class="tab-switch-btn" id="btnModeUpload" onclick="switchMode('upload')">📁 Unggah Berkas Foto</button>
+        </div>
+
+        <!-- Camera Viewport Box -->
+        <div class="cam-viewport-box">
+          <video id="webcam" autoplay playsinline></video>
+          <div class="guide-box" id="guideOverlay">
+            Posisikan Konjungtiva Mata Bawah (Palpebra) di Kotak Ini
+          </div>
+          <div class="drop-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <img id="previewImg" style="display: none;" alt="Pratinjau Foto">
+            <div id="uploadPrompt">
+              <!-- EMOJI BUNGA DIGANTI MENJADI MATA SESUAI PERMINTAAN USER -->
+              <div style="font-size: 2.8rem; margin-bottom: 8px;">👁️</div>
+              <p style="font-weight: 700; color: #4c1d95;">Klik atau Seret Berkas Foto Mata ke Sini</p>
+              <p style="font-size: 0.82rem; color: #6b7280; margin-top: 4px;">Mendukung format JPG, PNG (Pencahayaan Jelas & Terang)</p>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+          </div>
+        </div>
+
+        <button class="btn-run-analysis" onclick="submitAnalysis()">
+          <span>🔍 Mulai Analisis Diagnostik AI</span>
+        </button>
+      </div>
+
+      <!-- Sisi Kanan: Lembar Hasil Pemeriksaan & Rekomendasi Dokter -->
+      <div class="exam-card" id="section-hasil">
+        <div class="exam-title-bar">
+          <h3>📊 Lembar Hasil Uji Lab & Tindakan</h3>
+          <span style="font-size: 0.78rem; color: #a855f7; font-weight: 700; font-family:'Poppins', sans-serif;">U-Net + CNN Hybrid</span>
+        </div>
+
+        <!-- Placeholder Sebelum Analisis (EMOJI BUNGA DIGANTI MENJADI MATA) -->
+        <div class="result-wait-box" id="placeholder">
+          <!-- EMOJI BUNGA DIGANTI MENJADI MATA SESUAI PERMINTAAN USER -->
+          <div style="font-size: 3.5rem; margin-bottom: 12px;">👁️</div>
+          <p style="font-weight: 700; color: var(--text-heading); margin-bottom: 4px; font-family: 'Poppins', sans-serif;">Menunggu Pemindaian Citra Konjungtiva</p>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">Posisikan kelopak mata atau unggah berkas foto, lalu tekan tombol 'Mulai Analisis Diagnostik AI'.</p>
+        </div>
+
+        <!-- Loader Saat Pemrosesan (EMOJI MATA) -->
+        <div class="loading-pulse" id="loader">
+          <!-- EMOJI MATA SAAT PEMROSESAN -->
+          <div style="font-size: 2.8rem; margin-bottom: 8px; animation: pulseCue 1.2s infinite alternate;">👁️</div>
+          <p style="font-family: 'Poppins', sans-serif; font-size: 0.95rem;">Mengekstraksi Segmentasi Konjungtiva U-Net & Nilai Kemerahan CIELAB...</p>
+        </div>
+
+        <!-- Hasil Pemeriksaan Lengkap -->
+        <div id="resultContent" style="display: none;">
+          <!-- Skor Hb -->
+          <div class="hb-score-card">
+            <div>
+              <div style="font-size: 0.76rem; font-weight: 800; color: #6b21a8; text-transform: uppercase; font-family:'Poppins', sans-serif;">ESTIMASI KADAR HEMOGLOBIN (Hb)</div>
+              <div class="hb-digits"><span id="hbValue">--</span> <span class="hb-unit-label">g/dL</span></div>
+              <div style="font-size: 0.8rem; color: #4c1d95; margin-top: 4px;">Batas Normal WHO: <strong id="cutoffApplied">--</strong></div>
+            </div>
+            <div style="text-align: right;">
+              <div class="diag-badge-pill" id="riskBadge">NORMAL</div>
+              <div style="font-size: 0.76rem; color: #6b7280; margin-top: 6px;">Keyakinan AI: <strong id="confScore">--</strong></div>
+            </div>
+          </div>
+
+          <!-- Parameter Fotometri Sensor -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+            <div style="background: #faf5ff; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-soft);">
+              <div style="font-size: 0.72rem; color: var(--purple-main); font-weight: 700; font-family:'Poppins', sans-serif;">CIELAB a* (Redness Axis)</div>
+              <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-heading);" id="labA">--</div>
+            </div>
+            <div style="background: #fdf2f8; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-pink);">
+              <div style="font-size: 0.72rem; color: var(--pink-main); font-weight: 700; font-family:'Poppins', sans-serif;">Erythema Index (EI)</div>
+              <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-heading);" id="erythemaVal">--</div>
+            </div>
+          </div>
+
+          <!-- Box Tindakan Lanjutan Lengkap -->
+          <div id="solutionBoxContainer"></div>
+
+          <!-- Visual Inspeksi (U-Net & Grad-CAM) -->
+          <div class="vis-inspec-card">
+            <div class="vis-tabs-row">
+              <button class="vis-tab-button active" id="tabBtnUnet" onclick="showVisualTab('unet')">Masker Segmentasi U-Net</button>
+              <button class="vis-tab-button" id="tabBtnGradcam" onclick="showVisualTab('gradcam')">Heatmap Grad-CAM (XAI)</button>
+            </div>
+            <div id="tabUnetContent">
+              <img id="imgUnetMask" class="vis-img-el" src="" alt="Segmentasi U-Net">
+              <div style="font-size: 0.74rem; color: #6b7280; margin-top: 5px;">Kontur U-Net mengisolasi mukosa konjungtiva palpebra dari sklera dan kornea.</div>
+            </div>
+            <div id="tabGradcamContent" style="display: none;">
+              <img id="imgGradcamHeatmap" class="vis-img-el" src="" alt="Grad-CAM Heatmap">
+              <div style="font-size: 0.74rem; color: #6b7280; margin-top: 5px;">Grad-CAM Explainable AI menunjukkan fokus atensi model pada jalinan mikrovaskular kapiler.</div>
+            </div>
+          </div>
+
+          <!-- Tombol Cetak PDF -->
+          <button class="btn-print-report" onclick="openClinicalReport()">
+            📄 Cetak / Unduh Lembar Hasil Uji Lab Instrumentasi Medik (PDF)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div style="margin-bottom: 4px;"><span class="script-cursive-small">AnemiaEye Care • Gentle & Accurate</span></div>
+      <p style="font-weight: 700; color: var(--text-heading); margin-bottom: 6px; font-family:'Poppins', sans-serif;">Laboratorium Biomedis & Instrumentasi Medik • Sistem Deteksi Anemia Optik</p>
+      <p>Mengacu pada pedoman standar <em>World Health Organization (WHO)</em>, <em>American Academy of Ophthalmology (AAO)</em>, dan <em>Sobotta Atlas of Anatomy</em>.</p>
+      <p style="margin-top: 8px; font-size: 0.76rem; color: #9ca3af;">© 2026 AnemiaEye Care • Instrumen Skrining Anemia Non-Invasif Berbasis Kecerdasan Buatan.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC & AUTOMATIC ZOOM-TO-EDUCATION-TO-EXAM ENGINE
+       ======================================================== -->
+  <script>
+    let activeMode = "camera";
+    let uploadedFileBlob = null;
+    let videoStream = null;
+    let currentFacingMode = "user";
+    let lastScanData = null;
+
+    const videoEl = document.getElementById('webcam');
+    const uploadZone = document.getElementById('uploadZone');
+    const guideOverlay = document.getElementById('guideOverlay');
+    const previewImg = document.getElementById('previewImg');
+    const uploadPrompt = document.getElementById('uploadPrompt');
+    const btnSwitchCam = document.getElementById('btnSwitchCam');
+
+    function updateSymptomCount() {
+      const count = document.querySelectorAll('.symptom-cb:checked').length;
+      document.getElementById('selectedCount').innerText = `${count} dari 10 dipilih`;
+    }
+
+    async function initCamera() {
+      if (videoStream) {
+        videoStream.getTracks().forEach(t => t.stop());
+      }
+      try {
+        videoStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: currentFacingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        videoEl.srcObject = videoStream;
+      } catch (err) {
+        console.warn("Kamera tidak dapat diakses:", err);
+      }
+    }
+
+    function switchCamera() {
+      currentFacingMode = currentFacingMode === "user" ? "environment" : "user";
+      initCamera();
+    }
+
+    function switchMode(mode) {
+      activeMode = mode;
+      const btnCam = document.getElementById('btnModeCam');
+      const btnUpload = document.getElementById('btnModeUpload');
+
+      if (mode === 'camera') {
+        btnCam.classList.add('active');
+        btnUpload.classList.remove('active');
+        videoEl.style.display = 'block';
+        guideOverlay.style.display = 'flex';
+        uploadZone.style.display = 'none';
+        btnSwitchCam.style.display = 'block';
+        initCamera();
+      } else {
+        btnUpload.classList.add('active');
+        btnCam.classList.remove('active');
+        videoEl.style.display = 'none';
+        guideOverlay.style.display = 'none';
+        uploadZone.style.display = 'flex';
+        btnSwitchCam.style.display = 'none';
+        if (videoStream) videoStream.getTracks().forEach(t => t.stop());
+      }
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        uploadedFileBlob = file;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewImg.style.display = 'block';
+          uploadPrompt.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function getSelectedSymptoms() {
+      const checkboxes = document.querySelectorAll('.symptom-cb:checked');
+      return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    async function submitAnalysis() {
+      const loader = document.getElementById('loader');
+      const resultContent = document.getElementById('resultContent');
+      const placeholder = document.getElementById('placeholder');
+
+      loader.style.display = 'block';
+      placeholder.style.display = 'none';
+      resultContent.style.display = 'none';
+
+      // Auto-scroll ke hasil saat mulai analisis
+      const hasilSection = document.getElementById('section-hasil');
+      if (hasilSection) {
+        hasilSection.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      const formData = new FormData();
+      formData.append("gender", document.getElementById('gender').value);
+      formData.append("patient_age", document.getElementById('age').value);
+      formData.append("is_pregnant", document.getElementById('pregnant').checked);
+      
+      const symptoms = getSelectedSymptoms();
+      formData.append("symptoms", JSON.stringify(symptoms));
+
+      if (activeMode === 'camera') {
+        const canvas = document.createElement('canvas');
+        canvas.width = videoEl.videoWidth || 640;
+        canvas.height = videoEl.videoHeight || 480;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+        canvas.toBlob(async (blob) => {
+          formData.append("file", blob, "camera_capture.jpg");
+          sendFormData(formData);
+        }, 'image/jpeg', 0.95);
+      } else {
+        if (!uploadedFileBlob) {
+          alert("Silakan pilih berkas foto konjungtiva terlebih dahulu!");
+          loader.style.display = 'none';
+          placeholder.style.display = 'block';
+          return;
+        }
+        formData.append("file", uploadedFileBlob, uploadedFileBlob.name || "upload.jpg");
+        sendFormData(formData);
+      }
+    }
+
+    async function sendFormData(formData) {
+      try {
+        const res = await fetch("/api/v1/predict-anemia", {
+          method: "POST",
+          body: formData
+        });
+        if (!res.ok) throw new Error("Server error: " + res.status);
+        const data = await res.json();
+        lastScanData = data;
+        renderResults(data);
+      } catch (err) {
+        alert("Gagal memproses analisis: " + err.message);
+      } finally {
+        document.getElementById('loader').style.display = 'none';
+      }
+    }
+
+    function renderResults(data) {
+      document.getElementById('resultContent').style.display = 'block';
+      const m = data.measurements;
+      const c = data.color_diagnostics;
+      const seg = data.segmentation;
+      const xai = data.explainable_ai;
+
+      document.getElementById('hbValue').innerText = m.estimated_hb_level.toFixed(1);
+      document.getElementById('cutoffApplied').innerText = m.threshold_applied + " g/dL";
+      document.getElementById('confScore').innerText = (m.confidence_probability * 100).toFixed(1) + " %";
+      document.getElementById('labA').innerText = c.mean_cielab_a_redness;
+      document.getElementById('erythemaVal').innerText = c.erythema_index;
+
+      const badge = document.getElementById('riskBadge');
+      badge.className = 'diag-badge-pill bg-' + m.severity_classification.toLowerCase();
+      badge.innerText = m.severity_classification + (m.anemia_detected ? " (Risiko Anemia)" : " (Normal)");
+
+      renderActionPlan(m.estimated_hb_level, m.threshold_applied, m.severity_classification);
+
+      if (seg && seg.mask_overlay_base64) document.getElementById('imgUnetMask').src = seg.mask_overlay_base64;
+      if (xai && xai.gradcam_image_base64) document.getElementById('imgGradcamHeatmap').src = xai.gradcam_image_base64;
+
+      // Scroll halus ke kartu hasil
+      document.getElementById('section-hasil').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderActionPlan(hb, cutoff, severity) {
+      const container = document.getElementById('solutionBoxContainer');
+
+      // 1. KASUS MERAH (Hb < 8.0 g/dL atau Severe)
+      if (severity === 'Severe' || hb < 8.0) {
+        container.innerHTML = `
+          <div class="action-box box-red">
+            <div style="font-weight: 800; color: #b91c1c; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
+              🚨 TINDAKAN PERTAMA SEBELUM KE RUMAH SAKIT (PERTOLONGAN PERTAMA DARURAT):
+            </div>
+            <p style="margin-bottom: 8px;">
+              Kadar hemoglobin terdeteksi <strong>${hb} g/dL (&lt; 8.0 g/dL)</strong> dengan konjungtiva sangat pucat. Ini adalah kondisi <strong>Anemia Berat</strong> yang berisiko mengancam nyawa. Lakukan tindakan pertolongan pertama berikut:
+            </p>
+            <ol style="margin: 4px 0 10px 18px; padding: 0;">
+              <li><strong>Baringkan Pasien & Tinggikan Tungkai Kaki:</strong> Posisikan pasien berbaring dengan kaki ditinggikan 30-45 derajat untuk memaksimalkan perfusi darah ke otak dan jantung.</li>
+              <li><strong>Longgarkan Pakaian:</strong> Buka kancing kerah atau ikat pinggang ketat agar jalan napas leluasa.</li>
+              <li><strong>DILARANG Berdiri Mendadak:</strong> Pasien dilarang bangkit tiba-tiba karena dapat memicu hipotensi ortostatik dan pingsan mendadak (sinkop).</li>
+              <li><strong>Jangan Beri Makan/Minum Jika Kesadaran Menurun:</strong> Mencegah aspirasi cairan ke saluran pernapasan.</li>
+              <li><strong>Dampingi Selalu:</strong> Pasien tidak boleh ditinggal sendirian.</li>
+            </ol>
+            <div style="font-weight: 800; color: #991b1b; font-size: 0.94rem; margin-top: 10px; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
+              🏥 TINDAKAN LANJUTAN: RUJUKAN SEGERA KE IGD RUMAH SAKIT / DOKTER SPESIALIS:
+            </div>
+            <p>
+              Pasien <strong>WAJIB SEGERA DIBAWA KE IGD RUMAH SAKIT TERDEKAT</strong> untuk evaluasi oleh Dokter Spesialis Penyakit Dalam (Sp.PD):
+            </p>
+            <ul style="margin: 4px 0 4px 18px; padding: 0;">
+              <li>Pemeriksaan darah lengkap cito dan crossmatch untuk persiapan <strong>Transfusi Darah Packed Red Cells (PRC)</strong>.</li>
+              <li>Pemberian terapi zat besi intravena (infus Iron Sucrose) di bawah pengawasan ketat.</li>
+              <li>Pelacakan sumber perdarahan akut (endoskopi saluran cerna atau USG ginekologi).</li>
+            </ul>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. KASUS KUNING (Hb < cutoff - Mild / Moderate)
+      if (hb < cutoff) {
+        container.innerHTML = `
+          <div class="action-box box-yellow">
+            <div style="font-weight: 800; color: #b45309; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
+              ⚠️ TINDAKAN LANJUTAN: SARAN TINDAKAN PEMULIHAN TERPADU (RECOVERY PLAN):
+            </div>
+            <p style="margin-bottom: 8px;">
+              Kadar hemoglobin Anda <strong>${hb} g/dL</strong> berada di bawah batas acuan normal (${cutoff} g/dL). Lakukan langkah pemulihan terarah berikut agar kadar Hb kembali optimal:
+            </p>
+            <ol style="margin: 4px 0 4px 18px; padding: 0;">
+              <li><strong>Konsultasi ke Dokter Umum / Puskesmas (1-3 Hari):</strong> Lakukan uji darah lengkap (CBC) dan feritin serum untuk mengetahui etiologi pasti.</li>
+              <li><strong>Nutrisi Zat Besi Heme (Hewani - Penyerapan Super 25-35%):</strong> Konsumsi hati ayam/sapi (9-12 mg Fe/100g), daging sapi tanpa lemak, telur, dan ikan tongkol/kembung 3-4 kali seminggu.</li>
+              <li><strong>Nutrisi Zat Besi Non-Heme (Nabati):</strong> Konsumsi daun kelor, bayam merah, brokoli, kacang hijau, dan tempe.</li>
+              <li><strong>Wajib Katalis Vitamin C:</strong> Setiap makan makanan kaya zat besi, sertakan buah tinggi Vitamin C (jus jeruk murni, jambu biji, tomat) untuk mereduksi ion feri (Fe3+) menjadi fero (Fe2+) yang mudah diserap usus halus.</li>
+              <li><strong>PANTANGAN KRUSIAL WAKTU MAKAN:</strong> <u>DILARANG minum teh, kopi, atau susu</u> minimal 1-2 jam sebelum dan sesudah makan karena senyawa tanin dan kalsium menghambat penyerapan zat besi hingga 80%.</li>
+              <li><strong>Konsumsi Tablet Tambah Darah (TTD):</strong> Minum suplemen TTD (60 mg besi elemental + asam folat) malam hari sebelum tidur bersama air putih atau air jeruk.</li>
+            </ol>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. KASUS HIJAU (Normal & Optimal)
+      container.innerHTML = `
+        <div class="action-box box-green">
+          <div style="font-weight: 800; color: #15803d; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
+            🎉 TINDAKAN LANJUTAN: APRESIASI KESEHATAN & GAYA HIDUP SEHAT BERKELANJUTAN:
+          </div>
+          <p style="margin-bottom: 8px;">
+            <strong>Selamat dan apresiasi setinggi-tingginya kepada Anda!</strong> Hasil pemindaian konjungtiva dan estimasi hemoglobin Anda menunjukkan angka <strong>${hb} g/dL</strong> (Optimal &ge; ${cutoff} g/dL). Vaskularisasi kapiler konjungtiva Anda tampak padat, merah segar, dan fungsi transportasi oksigen seluler berada dalam performa prima.
+          </p>
+          <div style="font-weight: 700; color: #166534; margin-top: 8px; margin-bottom: 4px; font-family:'Poppins', sans-serif;">Panduan Mempertahankan Status Kesehatan Darah:</div>
+          <ul style="margin: 4px 0 4px 18px; padding: 0;">
+            <li><strong>Prinsip Nutrisi 'Isi Piringku':</strong> Pertahankan porsi makan seimbang: 1/2 piring sayur & buah, 1/4 protein (hewani/nabati), dan 1/4 karbohidrat kompleks.</li>
+            <li><strong>Kecukupan Hidrasi Harian:</strong> Minum air putih minimal 2 liter (8-10 gelas) per hari untuk menjaga kestabilan volume plasma darah.</li>
+            <li><strong>Tidur Berkualitas 7-8 Jam:</strong> Proses eritropoiesis (pembentukan sel darah merah baru di sumsum tulang) bekerja maksimal saat fase tidur lelap di malam hari.</li>
+            <li><strong>Skrining Rutin:</strong> Ulangi pemindaian optik konjungtiva ini setiap 6-12 bulan untuk memastikan status hemoglobin Anda selalu terpantau.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function showVisualTab(tab) {
+      const btnUnet = document.getElementById('tabBtnUnet');
+      const btnGradcam = document.getElementById('tabBtnGradcam');
+      const contentUnet = document.getElementById('tabUnetContent');
+      const contentGradcam = document.getElementById('tabGradcamContent');
+
+      if (tab === 'unet') {
+        btnUnet.classList.add('active');
+        btnGradcam.classList.remove('active');
+        contentUnet.style.display = 'block';
+        contentGradcam.style.display = 'none';
+      } else {
+        btnGradcam.classList.add('active');
+        btnUnet.classList.remove('active');
+        contentGradcam.style.display = 'block';
+        contentUnet.style.display = 'none';
+      }
+    }
+
+    async function openClinicalReport() {
+      if (!lastScanData) {
+        alert("Belum ada data pemindaian.");
+        return;
+      }
+      try {
+        const response = await fetch("/api/v1/generate-report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lastScanData)
+        });
+        const html = await response.text();
+        const win = window.open("", "_blank");
+        win.document.write(html);
+        win.document.close();
+      } catch (err) {
+        alert("Gagal membuka lembar hasil uji lab.");
+      }
+    }
+
+    // ==========================================
+    // ZOOM SEQUENCE & AUTO-SCROLL TO EDUCATION ENGINE
+    // ==========================================
+    let currentStep = 1;
+    const totalSteps = 3;
+    let sequenceTimer = null;
+    let isPlaying = true;
+    let autoScrollExecuted = false;
+
+    const narrativeInfo = [
+      {
+        phase: "FASE 1 / 3 • DETEKSI MATA MANUSIA",
+        title: "Pemindaian Optik & Lokalisasi Bola Mata",
+        desc: "Sensor kamera dan reticle AI melokalisasi koordinat bola mata, kelopak mata bawah, serta memverifikasi stabilitas optik sebelum ekstraksi mikrovaskular.",
+        hud: "[AI OPTICAL SENSOR: OCULUS SCANNING ACTIVE]"
+      },
+      {
+        phase: "FASE 2 / 3 • ZOOM-IN BAGIAN-BAGIAN KONJUNGTIVA",
+        title: "Eversi & Segmentasi Konjungtiva Palpebra",
+        desc: "Sistem memperbesar area kelopak mata bawah yang dieversi. Jaringan mukosa konjungtiva palpebra dipisahkan dari sklera menggunakan deep learning U-Net semantic mask.",
+        hud: "[U-NET SEGMENTATION: PALPEBRAL CONJUNCTIVA ROI LOCKED]"
+      },
+      {
+        phase: "FASE 3 / 3 • HISTOLOGI & ALIRAN ERITROSIT",
+        title: "Penetrasi 3 Lapisan Konjungtiva & Kapiler Darah",
+        desc: "Visualisasi 3 lapisan: 1. Epitel & Sel Goblet (transparan), 2. Lapisan Adenoid, dan 3. Substantia Propria tempat kapiler mikrovaskular eritrosit mengalir membawa Hemoglobin.",
+        hud: "[PHOTOMETRY: CIELAB a* REDNESS & ERYTHEMA INDEX COMPUTED]"
+      }
+    ];
+
+    function jumpToStep(stepNumber) {
+      currentStep = Math.max(1, Math.min(totalSteps, stepNumber));
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const sc = document.getElementById('zoomScene' + i);
+        const pill = document.getElementById('stepPill' + i);
+        if (sc) sc.classList.toggle('active', i === currentStep);
+        if (pill) pill.classList.toggle('active', i === currentStep);
+      }
+
+      const info = narrativeInfo[currentStep - 1];
+      document.getElementById('narrativePhase').innerText = info.phase;
+      document.getElementById('narrativeTitle').innerText = info.title;
+      document.getElementById('narrativeDesc').innerText = info.desc;
+      const hudEl = document.getElementById('stageHudNotice');
+      if (hudEl) hudEl.innerText = info.hud;
+
+      document.getElementById('btnPrevScene').disabled = (currentStep === 1);
+      const btnNext = document.getElementById('btnNextScene');
+      if (currentStep === totalSteps) {
+        btnNext.innerText = "Ulang ↺";
+      } else {
+        btnNext.innerText = "Lanjut ▶";
+      }
+    }
+
+    function startSequenceLoop() {
+      if (sequenceTimer) clearInterval(sequenceTimer);
+      isPlaying = true;
+      let cycleCount = 0;
+
+      sequenceTimer = setInterval(() => {
+        if (!isPlaying) return;
+        currentStep++;
+        if (currentStep > totalSteps) {
+          cycleCount++;
+          currentStep = 1;
+          
+          // Setelah animasi zoom selesai 1 siklus, otomatis bergulir ke Bagian Edukasi WHO & Kuesioner!
+          if (cycleCount >= 1 && !autoScrollExecuted) {
+            autoScrollExecuted = true;
+            document.getElementById('autoScrollTimerText').innerText = "✓ Animasi Selesai • Bergulir Otomatis ke Standar WHO...";
+            setTimeout(() => {
+              const eduSection = document.getElementById('section-edukasi-who');
+              if (eduSection) {
+                eduSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }, 600);
+          }
+        }
+        jumpToStep(currentStep);
+      }, 4200);
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('btnPlayPause');
+      if (btn) btn.innerText = isPlaying ? "⏸️ Jeda" : "▶️ Putar";
+    }
+
+    function nextScene() {
+      if (currentStep < totalSteps) {
+        jumpToStep(currentStep + 1);
+      } else {
+        jumpToStep(1);
+      }
+    }
+
+    function prevScene() {
+      if (currentStep > 1) {
+        jumpToStep(currentStep - 1);
+      }
+    }
+
+    function replayZoomAnimation() {
+      autoScrollExecuted = false;
+      document.getElementById('autoScrollTimerText').innerText = "⏱️ Berputar Otomatis (Bergulir ke Edukasi WHO)";
+      const stage = document.getElementById('zoom-stage');
+      if (stage) stage.scrollIntoView({ behavior: 'smooth' });
+      jumpToStep(1);
+      startSequenceLoop();
+    }
+
+    // Scroll-Spy Navbar Active Highlights
+    window.addEventListener('scroll', () => {
+      const sections = ['hero-banner', 'zoom-stage', 'section-edukasi-who', 'section-kuesioner', 'section-screening'];
+      const scrollY = window.pageYOffset;
+
+      sections.forEach(secId => {
+        const el = document.getElementById(secId);
+        if (el) {
+          const top = el.offsetTop - 130;
+          const height = el.offsetHeight;
+          const link = document.querySelector(`.nav-link[href="#${secId}"]`);
+          if (link) {
+            if (scrollY >= top && scrollY < top + height) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          }
+        }
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCamera();
+      updateSymptomCount();
+      startSequenceLoop();
+    });
+  </script>
+</body>
+</html>
