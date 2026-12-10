@@ -1824,8 +1824,7 @@
         <div style="margin-bottom: 2px;"><span class="script-cursive">Clinical Symptoms Questionnaire</span></div>
         <h2>Pengisian Kuesioner Gejala Klinis Pasien</h2>
         <p>Lengkapi data demografis singkat dan tandai keluhan fisik yang dirasakan untuk meningkatkan akurasi
-          <b>triage</b> medis sistem.
-        </p>
+          <b>triage</b> medis sistem.</p>
       </div>
 
       <!-- Form Demografis -->
@@ -2149,6 +2148,139 @@
       return Array.from(checkboxes).map(cb => cb.value);
     }
 
+    let lastImageCanvas = null;
+
+    function captureSourceCanvas() {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (activeMode === 'camera' && videoEl && videoEl.videoWidth > 0) {
+        canvas.width = videoEl.videoWidth;
+        canvas.height = videoEl.videoHeight;
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        return canvas;
+      }
+      if (activeMode === 'upload' && previewImg && previewImg.naturalWidth > 0) {
+        canvas.width = Math.min(previewImg.naturalWidth, 480);
+        canvas.height = Math.round((previewImg.naturalHeight / previewImg.naturalWidth) * canvas.width) || 360;
+        ctx.drawImage(previewImg, 0, 0, canvas.width, canvas.height);
+        return canvas;
+      }
+      return null;
+    }
+
+    function extractDemoPhotometry(canvas) {
+      if (!canvas) return null;
+      try {
+        const ctx = canvas.getContext('2d');
+        const sx = Math.floor(canvas.width * 0.25);
+        const sy = Math.floor(canvas.height * 0.45);
+        const sw = Math.max(1, Math.floor(canvas.width * 0.5));
+        const sh = Math.max(1, Math.floor(canvas.height * 0.35));
+        const pixels = ctx.getImageData(sx, sy, sw, sh).data;
+        let sumR = 0, sumG = 0, sumB = 0, count = 0;
+        for (let i = 0; i < pixels.length; i += 16) {
+          sumR += pixels[i];
+          sumG += pixels[i + 1];
+          sumB += pixels[i + 2];
+          count++;
+        }
+        if (count === 0) return null;
+        const avgR = sumR / count;
+        const avgG = sumG / count;
+        const avgB = sumB / count;
+        const rgRatio = (avgR - avgG) / Math.max(1, avgR + avgG);
+        const ei = Math.max(0.08, Math.min(0.45, 0.14 + rgRatio * 0.55));
+        const labA = Math.max(115, Math.min(168, 128 + (avgR - avgG) * 0.55));
+        return { avgR, avgG, avgB, rgRatio, ei, labA };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildDemoScreeningResult(formData) {
+      const gender = String(formData.get("gender") || "female");
+      const age = parseInt(formData.get("patient_age") || "25", 10) || 25;
+      const isPregnant = String(formData.get("is_pregnant")) === "true";
+      let symptoms = [];
+      try {
+        symptoms = JSON.parse(formData.get("symptoms") || "[]");
+      } catch (e) {}
+
+      let threshold = 12.0;
+      if (gender.toLowerCase() === "male") threshold = 13.0;
+      else if (isPregnant) threshold = 11.0;
+      else if (age < 15) threshold = 11.5;
+
+      const photo = extractDemoPhotometry(lastImageCanvas);
+      let baseHb = 12.8;
+      if (photo) {
+        baseHb = 9.5 + photo.rgRatio * 12.0;
+      }
+      if (symptoms.length >= 5) baseHb -= 2.4;
+      else if (symptoms.length >= 3) baseHb -= 1.6;
+      else if (symptoms.length >= 1) baseHb -= 0.7;
+
+      const estimatedHb = parseFloat(Math.max(6.8, Math.min(16.2, baseHb)).toFixed(1));
+      const isAnemic = estimatedHb < threshold;
+
+      let severity = "Normal";
+      if (estimatedHb < 8.0) severity = "Severe";
+      else if (estimatedHb < 11.0) severity = "Moderate";
+      else if (isAnemic) severity = "Mild";
+
+      const erythemaIndex = photo ? parseFloat(photo.ei.toFixed(4)) : parseFloat((0.22 + (estimatedHb - 8) * 0.02).toFixed(4));
+      const labA = photo ? parseFloat(photo.labA.toFixed(1)) : parseFloat((135 + (estimatedHb - 8) * 3).toFixed(1));
+
+      const unetSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+        <rect width="320" height="200" fill="#111827"/>
+        <ellipse cx="160" cy="85" rx="85" ry="42" fill="#e2e8f0"/>
+        <circle cx="160" cy="85" r="26" fill="#1e293b"/>
+        <circle cx="160" cy="85" r="10" fill="#000"/>
+        <ellipse cx="160" cy="135" rx="72" ry="20" fill="rgba(34, 197, 94, 0.4)" stroke="#22c55e" stroke-width="3"/>
+        <text x="160" y="140" fill="#22c55e" font-size="11" font-weight="bold" text-anchor="middle">U-Net Segmented Palpebral Conjunctiva (Demo)</text>
+      </svg>`;
+      const gradcamSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+        <defs>
+          <radialGradient id="grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85"/>
+            <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="200" fill="#0f172a"/>
+        <ellipse cx="160" cy="135" rx="72" ry="20" fill="url(#grad)"/>
+        <text x="160" y="140" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Grad-CAM Microvascular Attention Map (Demo)</text>
+      </svg>`;
+
+      return {
+        status: "Demo",
+        is_demo: true,
+        message: "Mode Demo aktif (server backend tidak terhubung — simulasi fotometri browser digunakan).",
+        patient_info: { gender, age, is_pregnant: isPregnant, symptoms },
+        segmentation: {
+          method: "client_demo_fallback",
+          mask_overlay_base64: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(unetSvg)
+        },
+        measurements: {
+          estimated_hb_level: estimatedHb,
+          unit: "g/dL",
+          threshold_applied: threshold,
+          anemia_detected: isAnemic,
+          severity_classification: severity,
+          confidence_probability: 0.912
+        },
+        color_diagnostics: {
+          erythema_index: erythemaIndex,
+          mean_cielab_a_redness: labA,
+          mean_luminance_L: 132.5
+        },
+        explainable_ai: {
+          gradcam_heatmap_available: true,
+          gradcam_image_base64: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(gradcamSvg)
+        }
+      };
+    }
+
     async function submitAnalysis() {
       const loader = document.getElementById('loader');
       const resultContent = document.getElementById('resultContent');
@@ -2173,14 +2305,14 @@
       formData.append("symptoms", JSON.stringify(symptoms));
 
       if (activeMode === 'camera') {
-        const canvas = document.createElement('canvas');
-        canvas.width = videoEl.videoWidth || 640;
-        canvas.height = videoEl.videoHeight || 480;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-
+        lastImageCanvas = captureSourceCanvas();
+        const canvas = lastImageCanvas || document.createElement('canvas');
+        if (!lastImageCanvas) {
+          canvas.width = 640;
+          canvas.height = 480;
+        }
         canvas.toBlob(async (blob) => {
-          formData.append("file", blob, "camera_capture.jpg");
+          formData.append("file", blob || new Blob(), "camera_capture.jpg");
           sendFormData(formData);
         }, 'image/jpeg', 0.95);
       } else {
@@ -2190,6 +2322,7 @@
           placeholder.style.display = 'block';
           return;
         }
+        lastImageCanvas = captureSourceCanvas();
         formData.append("file", uploadedFileBlob, uploadedFileBlob.name || "upload.jpg");
         sendFormData(formData);
       }
@@ -2206,17 +2339,13 @@
         lastScanData = data;
         renderResults(data);
       } catch (err) {
-        const demoData = {
-          status: "Demo",
-          massage: "Mode demo aktif di github pages (server backend belum terhubung).",
-          is_demo: true
-        };
-        lastScaneData = demoData;
+        console.warn("Backend tidak tersedia, mengaktifkan Mode Demo:", err.message);
+        const demoData = buildDemoScreeningResult(formData);
+        lastScanData = demoData;
         renderResults(demoData);
+      } finally {
+        document.getElementById('loader').style.display = 'none';
       }
-    } finally {
-      document.getElementById('loader').style.display = 'none';
-    }
     }
 
     function renderResults(data) {
@@ -2234,9 +2363,9 @@
 
       const badge = document.getElementById('riskBadge');
       badge.className = 'diag-badge-pill bg-' + m.severity_classification.toLowerCase();
-      badge.innerText = m.severity_classification + (m.anemia_detected ? " (Risiko Anemia)" : " (Normal)");
+      badge.innerText = m.severity_classification + (m.anemia_detected ? " (Risiko Anemia)" : " (Normal)") + (data.is_demo ? " • Mode Demo" : "");
 
-      renderActionPlan(m.estimated_hb_level, m.threshold_applied, m.severity_classification);
+      renderActionPlan(m.estimated_hb_level, m.threshold_applied, m.severity_classification, data.is_demo);
 
       if (seg && seg.mask_overlay_base64) document.getElementById('imgUnetMask').src = seg.mask_overlay_base64;
       if (xai && xai.gradcam_image_base64) document.getElementById('imgGradcamHeatmap').src = xai.gradcam_image_base64;
@@ -2245,12 +2374,17 @@
       document.getElementById('section-hasil').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function renderActionPlan(hb, cutoff, severity) {
+    function renderActionPlan(hb, cutoff, severity, isDemo) {
       const container = document.getElementById('solutionBoxContainer');
+      const demoNotice = isDemo
+        ? `<div style="background:#f3e8ff; border:1px solid #d8b4fe; color:#581c87; border-radius:12px; padding:10px 14px; font-size:0.8rem; margin-bottom:12px;">
+             <strong>ℹ️ Mode Demo Aktif (Statis / GitHub Pages):</strong> Server backend belum terhubung sehingga sistem menampilkan estimasi simulasi fotometri lokal di browser.
+           </div>`
+        : "";
 
       // 1. KASUS MERAH (Hb < 8.0 g/dL atau Severe)
       if (severity === 'Severe' || hb < 8.0) {
-        container.innerHTML = `
+        container.innerHTML = demoNotice + `
           <div class="action-box box-red">
             <div style="font-weight: 800; color: #b91c1c; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
               🚨 TINDAKAN PERTAMA SEBELUM KE RUMAH SAKIT (PERTOLONGAN PERTAMA DARURAT):
@@ -2283,7 +2417,7 @@
 
       // 2. KASUS KUNING (Hb < cutoff - Mild / Moderate)
       if (hb < cutoff) {
-        container.innerHTML = `
+        container.innerHTML = demoNotice + `
           <div class="action-box box-yellow">
             <div style="font-weight: 800; color: #b45309; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
               ⚠️ TINDAKAN LANJUTAN: SARAN TINDAKAN PEMULIHAN TERPADU (RECOVERY PLAN):
@@ -2305,7 +2439,7 @@
       }
 
       // 3. KASUS HIJAU (Normal & Optimal)
-      container.innerHTML = `
+      container.innerHTML = demoNotice + `
         <div class="action-box box-green">
           <div style="font-weight: 800; color: #15803d; font-size: 0.94rem; margin-bottom: 6px; font-family:'Poppins', sans-serif;">
             🎉 TINDAKAN LANJUTAN: APRESIASI KESEHATAN & GAYA HIDUP SEHAT BERKELANJUTAN:
@@ -2343,24 +2477,77 @@
       }
     }
 
+    function buildClientReportHtml(scanData) {
+      const m = scanData.measurements || {};
+      const p = scanData.patient_info || { gender: 'female', age: 25, is_pregnant: false, symptoms: [] };
+      const seg = scanData.segmentation || {};
+      const xai = scanData.explainable_ai || {};
+      const hb = Number(m.estimated_hb_level || 12.0).toFixed(1);
+      const cutoff = Number(m.threshold_applied || 12.0).toFixed(1);
+      const severity = m.severity_classification || 'Normal';
+      const conf = (Number(m.confidence_probability || 0.91) * 100).toFixed(1);
+      const actionHtml = document.getElementById('solutionBoxContainer').innerHTML;
+      const symptomsHtml = (p.symptoms && p.symptoms.length > 0)
+        ? p.symptoms.map(s => `<li>${s}</li>`).join('')
+        : '<li>Tidak ada gejala klinis yang dilaporkan.</li>';
+      const badgeColor = (severity === 'Severe' || Number(hb) < 8.0) ? '#dc2626' : (Number(hb) < Number(cutoff) ? '#d97706' : '#16a34a');
+
+      return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Lembar Hasil Uji Lab AnemiaEye Care</title>
+        <style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#1e293b;line-height:1.5}
+        table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}td{border:1px solid #cbd5e1;padding:6px 10px}
+        .lbl{background:#f8fafc;font-weight:700;width:24%}.banner{border:2px solid ${badgeColor};border-radius:10px;padding:14px 18px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+        .imgs{display:flex;gap:12px;margin:12px 0}.imgs div{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:8px;text-align:center}.imgs img{max-width:100%;height:130px;object-fit:contain;background:#000}
+        @media print{button{display:none}}</style></head><body>
+        <h2 style="color:#581c87;margin:0;">LEMBAR HASIL UJI LAB INSTRUMENTASI MEDIK (ANEMIAEYE CARE)</h2>
+        <div style="font-size:12px;color:#64748b;margin-bottom:14px;">Tanggal: ${new Date().toLocaleString('id-ID')} ${scanData.is_demo ? '• Mode Demo Browser' : ''}</div>
+        <table>
+          <tr><td class="lbl">Jenis Kelamin</td><td>${String(p.gender || '-').toUpperCase()}</td><td class="lbl">Batas Normal WHO</td><td>${cutoff} g/dL</td></tr>
+          <tr><td class="lbl">Usia</td><td>${p.age} Tahun</td><td class="lbl">Kehamilan</td><td>${p.is_pregnant ? 'Sedang Hamil' : 'Tidak Hamil'}</td></tr>
+          <tr><td class="lbl">Gejala Dilaporkan</td><td colspan="3"><ul style="margin:2px 0 2px 16px;padding:0;">${symptomsHtml}</ul></td></tr>
+        </table>
+        <div class="banner">
+          <div><div style="font-size:11px;color:#64748b;">ESTIMASI HEMOGLOBIN (Hb)</div><div style="font-size:28px;font-weight:800;color:${badgeColor};">${hb} g/dL</div></div>
+          <div style="text-align:right;"><div style="font-weight:800;color:${badgeColor};">${severity} (${m.anemia_detected ? 'RISIKO ANEMIA' : 'NORMAL'})</div><div style="font-size:11px;color:#64748b;">Keyakinan AI: ${conf}%</div></div>
+        </div>
+        <div>${actionHtml}</div>
+        <div class="imgs">
+          <div><img src="${seg.mask_overlay_base64 || ''}" alt="U-Net"><div>Segmentasi U-Net</div></div>
+          <div><img src="${xai.gradcam_image_base64 || ''}" alt="Grad-CAM"><div>Grad-CAM Heatmap</div></div>
+        </div>
+        <div style="text-align:center;margin-top:16px;"><button onclick="window.print()" style="padding:10px 22px;background:#7e22ce;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;">Cetak / Simpan PDF</button></div>
+      </body></html>`;
+    }
+
     async function openClinicalReport() {
       if (!lastScanData) {
         alert("Belum ada data pemindaian.");
         return;
       }
-      try {
-        const response = await fetch("/api/v1/generate-report", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(lastScanData)
-        });
-        const html = await response.text();
-        const win = window.open("", "_blank");
-        win.document.write(html);
-        win.document.close();
-      } catch (err) {
-        alert("Gagal membuka lembar hasil uji lab.");
+      let html = null;
+      if (!lastScanData.is_demo) {
+        try {
+          const response = await fetch("/api/v1/generate-report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lastScanData)
+          });
+          if (response.ok) {
+            html = await response.text();
+          }
+        } catch (err) {
+          console.warn("Endpoint laporan tidak tersedia, menggunakan laporan lokal:", err.message);
+        }
       }
+      if (!html) {
+        html = buildClientReportHtml(lastScanData);
+      }
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Popup diblokir browser. Izinkan popup untuk mencetak lembar hasil.");
+        return;
+      }
+      win.document.write(html);
+      win.document.close();
     }
 
     // ==========================================
